@@ -12,7 +12,7 @@ class AppTest {
 
     @Test
     void testEnvironment() {
-        assertEquals("PRODUCTION (main)", app.getEnvironment());
+        assertEquals("DEVELOPPEMENT (dev)", app.getEnvironment());
     }
 
     @Test

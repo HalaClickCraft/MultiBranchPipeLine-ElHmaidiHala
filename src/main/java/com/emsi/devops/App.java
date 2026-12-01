@@ -6,7 +6,7 @@ package com.emsi.devops;
 public class App {
 
     public String getEnvironment() {
-        return "PRODUCTION (main)";
+        return "DEVELOPPEMENT (dev)";
     }
 
     public String getGreeting() {
