@@ -35,7 +35,7 @@ Le fichier `Jenkinsfile` est présent sur chaque branche et adapte son exécutio
 1. Vérifier que le plugin **GitHub Integration Plugin** est installé dans **Manage Jenkins → Plugins** et que l'outil `Maven3` est configuré dans **Manage Jenkins → Tools**.
 2. Cliquer sur **New Item** → nommer le projet `MultiBranchPipeLine` → sélectionner **Multibranch Pipeline** → **OK**.
 3. Dans **Branch Sources** → **Add source** → **GitHub** :
-   * **Repository HTTPS URL :** `https://github.com/<VOTRE_COMPTE>/MultiBranchPipeLine-ElHmaidiHala.git`
+   * **Repository HTTPS URL :** `https://github.com/HalaClickCraft/MultiBranchPipeLine-ElHmaidiHala.git`
    * **Credentials :** `- none -` (dépôt public) ou votre Token GitHub (si privé).
 4. Dans **Build Configuration** :
    * **Mode :** `by Jenkinsfile`
@@ -61,8 +61,8 @@ Le fichier `Jenkinsfile` est présent sur chaque branche et adapte son exécutio
 
 ## 5. Captures d'Exécution
 
-### 5.1. Tunnel ngrok & Validation Webhook GitHub (200 OK)
-![Webhook GitHub et ngrok](images/01-ngrok-webhook.png)
+### 5.1. Journal de Scan du Dépôt (Scan Repository Log)
+![Scan Repository Log](images/01-scan-repository-log.png)
 
 ### 5.2. Tableau des Branches (Multibranch Pipeline Status)
 ![Multibranch Status](images/02-multibranch-status.png)
