@@ -3,7 +3,7 @@
 **Élément de Module :** DevOps  
 **Encadré par :** Pr. KOUISSI Mohamed  
 **Année Universitaire :** 2026/2027  
-**Réalisé par :** Hala El Hmaidi (`halaelhmaidi1@gmail.com`)
+**Réalisé par :** Hala El Hmaidi 
 
 ---
 
@@ -59,21 +59,6 @@ Le fichier `Jenkinsfile` est présent sur chaque branche et adapte son exécutio
 
 ---
 
-## 5. Captures d'Exécution
-
-### 5.1. Journal de Scan du Dépôt (Scan Repository Log)
-![Scan Repository Log](images/01-scan-repository-log.png)
-
-### 5.2. Tableau des Branches (Multibranch Pipeline Status)
-![Multibranch Status](images/02-multibranch-status.png)
-
-### 5.3. Console Output — Branche `main`
-![Console Output main](images/03-build-main.png)
-
-### 5.4. Console Output — Branche `dev`
-![Console Output dev](images/04-build-dev.png)
-
----
 
 ## 6. Conclusion
 
