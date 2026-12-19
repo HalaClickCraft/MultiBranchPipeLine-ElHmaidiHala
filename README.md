@@ -75,6 +75,34 @@ Le fichier `Jenkinsfile` est présent sur chaque branche et adapte son exécutio
 
 ---
 
-## 6. Conclusion
+## 6. TP Analyse SAST avec SonarQube (Branche `SonarQubePipeLine-ElhmaidiHala`)
 
-La mise en place d'un **Multibranch Pipeline** combinée à un **GitHub Webhook** permet d'automatiser intégralement la validation et le déploiement conditionnel de chaque branche du dépôt GitHub, offrant une visibilité immédiate (colonnes **S** Status et **W** Weather) sur la santé de chaque version du projet.
+Un rapport détaillé est disponible dans [`Rapport_SonarQube.md`](Rapport_SonarQube.md).
+
+### Étapes du pipeline CI (`Jenkinsfile`)
+1. **Checkout** : récupération du code depuis GitHub (`checkout scm`).
+2. **Build** : compilation Maven (`mvn clean compile`).
+3. **Test** : tests unitaires JUnit 5 (`mvn test` — 3/3 réussis).
+4. **SonarQube Analysis** : analyse SAST via `withSonarQubeEnv('SonarQube')` vers `http://sonarqube:9000` (réseau Docker `sonar-net`).
+5. **Package** : génération du JAR (`mvn package -DskipTests`).
+
+### Vulnérabilités intentionnelles (`VulnerableDemo.java`)
+- Identifiants codés en dur (`DB_USER`, `DB_PASSWORD`, `API_KEY`)
+- Injection SQL (`findUserByUsername`)
+- XSS réfléchi (`renderGreetingHtml`)
+- Hachage faible `MD5` (`hashPasswordWeak`)
+- Aléatoire non sécurisé `java.util.Random` (`generateResetToken`)
+- Injection de commande OS (`runPingCommand`)
+- Mauvaises pratiques (`unusedCounter`, bloc `catch` vide)
+
+### Captures d'exécution SonarQube
+*(À ajouter dans `images/` après l'exécution du pipeline dans Jenkins)*
+- Pipeline Jenkins : `images/sonar-01-jenkins-build.png`
+- Tableau de bord SonarQube : `images/sonar-02-dashboard.png`
+- Détail des vulnérabilités : `images/sonar-03-issues.png`
+
+---
+
+## 7. Conclusion
+
+La mise en place d'un **Multibranch Pipeline** combinée à **SonarQube (Docker)** permet d'automatiser la compilation, les tests unitaires et l'analyse statique de sécurité (SAST) de chaque branche du dépôt GitHub.
