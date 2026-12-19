@@ -58,7 +58,7 @@ pipeline {
         }
     }
 
-   post {
+    post {
         success {
             slackSend(
                 channel: '#jenkins-builds',
@@ -74,3 +74,4 @@ pipeline {
             )
         }
     }
+}
