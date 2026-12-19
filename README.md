@@ -75,6 +75,27 @@ Le fichier `Jenkinsfile` est présent sur chaque branche et adapte son exécutio
 
 ---
 
-## 6. Conclusion
+## 6. TP Intégration Slack (Branche `SlackPipeLine-ElhmaidiHala`)
 
-La mise en place d'un **Multibranch Pipeline** combinée à un **GitHub Webhook** permet d'automatiser intégralement la validation et le déploiement conditionnel de chaque branche du dépôt GitHub, offrant une visibilité immédiate (colonnes **S** Status et **W** Weather) sur la santé de chaque version du projet.
+Un rapport complet est également disponible dans [`Rapport_Integration_Slack.md`](Rapport_Integration_Slack.md).
+
+### 6.1. Application Slack Jenkins créée
+![Application Slack Jenkins créée](images/05-slack-app-ready.png)
+
+### 6.2. Canal Slack `#jenkins-builds` avec Jenkins APP
+![Canal Slack #jenkins-builds](images/06-slack-channel-jenkins-app.png)
+
+### 6.3. Personal Access Token GitHub (API rate limit)
+![GitHub PAT](images/07-github-pat.png)
+
+### 6.4. Identifiants globaux Jenkins (`github-pat` et `slack-token`)
+![Identifiants globaux Jenkins](images/08-jenkins-credentials.png)
+
+### 6.5. Exécution réussie du Pipeline (`SlackPipeLine-ElhmaidiHala`)
+![Exécution réussie du pipeline](images/09-jenkins-slack-pipeline-success.png)
+
+---
+
+## 7. Conclusion
+
+La mise en place d'un **Multibranch Pipeline** combinée à un **GitHub Webhook** et à l'intégration **Slack** permet d'automatiser intégralement la validation, le déploiement conditionnel de chaque branche du dépôt GitHub et l'envoi de notifications en temps réel sur `#jenkins-builds`, offrant une visibilité immédiate sur la santé de chaque version du projet.
