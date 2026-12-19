@@ -12,7 +12,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo "Branche courante : ${env.BRANCH_NAME ?: 'main'}"
+                echo "Branche courante : ${env.BRANCH_NAME ?: 'SonarQubePipeLine-ElhmaidiHala'}"
                 checkout scm
             }
         }
@@ -31,39 +31,33 @@ pipeline {
             }
         }
 
-        stage('Package & Run') {
+        stage('SonarQube Analysis') {
             steps {
-                echo 'Packaging JAR et exécution...'
+                echo 'Analyse SAST avec SonarQube...'
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                            -Dsonar.projectKey=sonarqube-pipeline-elhmaidi \
+                            -Dsonar.projectName="SonarQubePipeLine-ElhmaidiHala"
+                    '''
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                echo 'Packaging du projet Maven (JAR)...'
                 sh 'mvn package -DskipTests'
-                sh 'java -jar target/multibranch-pipeline-1.0-SNAPSHOT.jar'
-            }
-        }
-
-        stage('Deploy to Dev') {
-            when {
-                branch 'dev'
-            }
-            steps {
-                echo 'Déploiement automatique sur l environnement DEV...'
-            }
-        }
-
-        stage('Deploy to Production') {
-            when {
-                branch 'main'
-            }
-            steps {
-                echo 'Déploiement validé sur l environnement PRODUCTION...'
             }
         }
     }
 
     post {
         success {
-            echo "Pipeline réussi sur la branche ${env.BRANCH_NAME ?: 'main'} !"
+            echo "Pipeline SonarQube terminé avec succès ! Consultez les résultats sur http://localhost:9000"
         }
         failure {
-            echo "Échec du pipeline sur la branche ${env.BRANCH_NAME ?: 'main'}."
+            echo "Échec du pipeline SonarQube. Consultez les logs : ${env.BUILD_URL}console"
         }
     }
 }
