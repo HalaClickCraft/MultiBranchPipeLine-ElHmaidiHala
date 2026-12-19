@@ -58,12 +58,19 @@ pipeline {
         }
     }
 
-    post {
+   post {
         success {
-            echo "Pipeline réussi sur la branche ${env.BRANCH_NAME ?: 'main'} !"
+            slackSend(
+                channel: '#jenkins-builds',
+                color: 'good',
+                message: "SUCCESS: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]' on branch ${env.BRANCH_NAME ?: 'SlackPipeLine-ElhmaidiHala'} (${env.BUILD_URL})"
+            )
         }
         failure {
-            echo "Échec du pipeline sur la branche ${env.BRANCH_NAME ?: 'main'}."
+            slackSend(
+                channel: '#jenkins-builds',
+                color: 'danger',
+                message: "FAILURE: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]' failed. Check logs: ${env.BUILD_URL}console"
+            )
         }
     }
-}
